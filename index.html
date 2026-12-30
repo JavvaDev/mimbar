@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Mimbar</title>
+<meta name="claude:search" content="Situs pengenalan Mimbar, aplikasi Windows untuk menampilkan lirik lagu, ayat Alkitab, dan media ibadah ke proyektor gereja. Pengunjung mencoba langsung: tombol huruf mengganti lirik di layar, latar video bisa dipilih, dan ada tombol excited dengan jumlah penekannya. Tampilan gelap dan sederhana. Landing page, church presentation software, sejenis EasyWorship dan ProPresenter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mimbar menampilkan lirik, ayat, dan media ibadah ke layar gereja. Coba langsung di halaman ini.">
+<link rel="icon" href="ikon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Satu tema gelap; abu-abu netral seperti aplikasinya, emas logo hanya untuk yang sedang aktif */
+:root{--bg:#181818;--p:#242424;--p2:#323232;--ink:#f2f2f2;--mut:#ababab;--emas:#ffb02e}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(28px,3.2vw,38px)}h3{font-size:18px}
+p{color:var(--mut);max-width:58ch}a{color:inherit}img,video{display:block;max-width:100%;height:auto}
+button{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;min-height:44px;background:var(--p2);border-radius:8px;padding:10px 16px}button:hover{background:#404040}
+:focus-visible{outline:2px solid var(--emas);outline-offset:3px}
+.w{width:min(1120px,100% - 36px);margin-inline:auto}section{padding-block:clamp(48px,7vw,96px)}
+.layar{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;container-type:inline-size;color:#fff;border-radius:10px}
+.layar video,.layar .ps{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;font-size:5cqw;line-height:1.34;text-shadow:0 .2cqw .6cqw #0008,0 .4cqw 2.4cqw #000a}.tx span,.pg span{display:block}
+.tx.gerak span{animation:naik .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*50ms)}@keyframes naik{from{transform:translateY(50%);opacity:0}}
+.mb{position:absolute;inset:0;display:grid;place-items:center;background:#000}.mb[hidden]{display:none}.mb img{width:22%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.nav{position:sticky;top:0;z-index:9;background:var(--bg)}.nav .w{display:flex;align-items:center;gap:28px;padding-block:14px}.nav img{height:30px;width:auto}.nav a{text-decoration:none}
+.nav div div{margin-left:auto;display:flex;gap:26px;font-size:16px}.nav div div a{color:var(--mut);padding:8px 0}.nav div div a:hover{color:var(--ink)}
+@media(max-width:560px){.nav div div a:not(:last-child){display:none}}
+.buka{padding-block:clamp(26px,4vw,52px) clamp(48px,7vw,96px);text-align:center}.buka p{margin:14px auto clamp(22px,3vw,34px)}
+.buka .layar{width:min(860px,100%,max(300px,86vh));margin:0 auto}
+.tuts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}.tuts button{display:flex;align-items:center;gap:9px;padding:7px 14px 7px 7px}
+kbd{font:700 15px/30px Figtree,sans-serif;min-width:30px;padding:0 6px;text-align:center;background:#dcdcdc;color:#1e1e1e;border-radius:5px}
+.tuts .on{background:var(--emas);color:#1e1e1e}.tuts .on kbd{background:#1e1e1e;color:var(--emas)}
+.ubin{display:flex;justify-content:center;gap:8px;margin-top:18px}.ubin button{padding:0;width:62px;min-height:44px;overflow:hidden;opacity:.6}.ubin button:hover{opacity:1}.ubin button[aria-pressed=true]{opacity:1;outline:2px solid var(--emas);outline-offset:2px}.ubin img{width:100%;height:44px;object-fit:cover}
+@media(max-width:620px){.tuts{display:grid;grid-template-columns:1fr 1fr}.ubin{display:grid;grid-template-columns:repeat(4,1fr)}.ubin button{width:auto}}
+</style>
+<nav class="nav" aria-label="Utama"><div class="w"><a href="#atas" aria-label="Mimbar, ke atas"><img src="logo.svg" alt="Mimbar"></a><div><a href="#layar">Dua layar</a><a href="#aplikasi">Aplikasi</a><a href="#tanya">Tanya jawab</a></div></div></nav>
+<header class="buka w" id="atas"><h1>Lirik, ayat, dan media ibadah dalam satu aplikasi</h1><p>Mimbar untuk operator multimedia gereja, di Windows. Tekan salah satu tombol untuk mencobanya.</p>
+<div class="layar" id="utama" aria-live="polite"></div><div class="tuts" id="tuts"></div><div class="ubin" id="ubin" role="group" aria-label="Latar video"></div></header>
+
+<style>
+.exc{padding-top:0;text-align:center}.exc p{margin:0 auto;min-height:1.6em}.exc .jum{font-size:clamp(56px,8vw,92px);font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em;min-height:1em}
+.exc button{margin-top:22px;font-size:18px;padding:16px 30px;border-radius:999px;background:var(--emas);color:#1e1e1e}.exc button:hover{background:#ffc25c}.exc button:disabled{background:var(--p2);color:var(--ink);cursor:default}
+.exc .dl{display:inline-block;margin-top:22px;font-size:18px;font-weight:600;padding:14px 30px;border-radius:999px;background:var(--emas);color:#1e1e1e;text-decoration:none}.exc .dl:hover{background:#ffc25c}.exc [hidden]{display:none}
+.exc .naik{animation:lompat .45s cubic-bezier(.3,1.5,.5,1)}@keyframes lompat{40%{transform:scale(1.16)}}
+</style>
+<section class="exc" id="excited" aria-label="Excited menunggu Mimbar"><div class="w"><p class="jum" id="exJ" aria-live="polite">&nbsp;</p><p id="exT">&nbsp;</p><button id="exB" disabled>Saya excited</button></div></section>
+
+<style>
+.abu{background:var(--p)}.kpl{display:grid;gap:12px;margin-bottom:clamp(24px,3vw,38px)}
+.mon{display:grid;grid-template-columns:1fr 1fr;gap:22px}.mon figure{margin:0}.mon figcaption{margin-top:14px;color:var(--mut)}.mon b{color:var(--ink);display:block}
+.pg{position:absolute;inset:0;padding:3cqw 3.5cqw;font-weight:700;display:grid;grid-template-rows:auto 1fr auto;gap:1.6cqw}.pg .a{display:flex;justify-content:space-between;font-size:3cqw;color:#b9b9b9;font-variant-numeric:tabular-nums}.pg .n{font-size:4.9cqw;line-height:1.26;align-self:center}.pg .x{font-size:2.6cqw;line-height:1.3;color:#6fd3b5}
+.aksi{margin-top:24px}
+@media(max-width:700px){.mon{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="abu" id="layar"><div class="w"><div class="kpl"><h2>Jemaat melihat lirik, panggung melihat bait berikutnya</h2><p>Audience dan Main stage adalah dua layar terpisah, masing-masing dengan tampilannya sendiri.</p></div>
+<div class="mon"><figure><div class="layar" id="aud"></div><figcaption><b>Audience</b>Untuk proyektor jemaat</figcaption></figure><figure><div class="layar" id="stg"></div><figcaption><b>Main stage</b>Untuk pemimpin pujian dan pemusik</figcaption></figure></div>
+<button class="aksi" id="maju" style="background:var(--emas);color:#1e1e1e">Slide berikutnya</button></div></section>
+
+<style>
+.foto{overflow-x:auto;border-radius:10px;margin-bottom:clamp(28px,4vw,46px)}.foto img{width:100%}
+.sif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px}.sif p{margin-top:4px;font-size:16px}
+@media(max-width:820px){.sif{grid-template-columns:1fr 1fr}}@media(max-width:560px){.sif{grid-template-columns:1fr}.foto img{width:720px;max-width:none}}
+</style>
+<section id="aplikasi"><div class="w"><div class="kpl"><h2>Siapkan di pratinjau, lalu tayangkan</h2><p>Slide berikutnya disiapkan tanpa mengganggu layar yang sedang tayang.</p></div>
+<div class="foto"><img src="app.jpg" width="1440" height="775" alt="Jendela Mimbar: susunan acara di kiri, pratinjau di tengah, layar live di kanan, dan pustaka latar video di bawah"></div>
+<div class="sif"><div><h3>Jadwal ibadah</h3><p>Seret lagu, ayat, teks, dan media ke susunan acara.</p></div><div><h3>Alkitab lengkap</h3><p>Alkitab Yang Terbuka dan King James Version, dengan pencarian kata.</p></div><div><h3>Lagu berkas TXT</h3><p>Impor dari berkas atau tempel langsung dari papan klip.</p></div><div><h3>140 font, 15 animasi</h3><p>Ukuran, gaya, dan letak tulisan bisa diatur per lagu.</p></div><div><h3>Latar video</h3><p>Delapan latar bawaan, atau pakai video dan kamera sendiri.</p></div><div><h3>Tanpa internet</h3><p>Cukup masuk akun sekali. Setelah itu ibadah jalan tanpa koneksi.</p></div></div></div></section>
+
+<style>
+.tj .w{max-width:760px}.tj h2{margin-bottom:20px}details{background:var(--p2);border-radius:8px;margin-bottom:8px}summary{cursor:pointer;padding:15px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mut)}details[open] summary::after{content:"\2212"}details p{padding:0 18px 17px;color:#c4c4c4}
+footer{padding:36px 0 48px;font-size:14px}footer .w{display:grid;gap:14px}footer img{height:26px;width:auto}footer p{max-width:90ch}footer .unduh{font-size:17px;color:var(--ink)}
+</style>
+<section class="abu tj" id="tanya"><div class="w"><h2>Tanya jawab</h2>
+<details open><summary>Komputer apa yang dibutuhkan?</summary><p>Komputer dengan Windows 10 atau 11, 64-bit, dan proyektor sebagai layar kedua. Monitor ketiga bisa dipakai untuk Main stage.</p></details>
+<details><summary>Apakah ada Alkitab Terjemahan Baru?</summary><p>Belum ada di dalam aplikasi, karena hak ciptanya dipegang Lembaga Alkitab Indonesia. Kalau gerejamu punya izin dan berkasnya, versi itu bisa diimpor.</p></details>
+<details><summary>Di mana lagu dan jadwal disimpan?</summary><p>Di komputermu sendiri, dalam folder Dokumen. Yang tersimpan di server hanya data akun: nama, organisasi gereja, dan email.</p></details>
+</div></section>
+<footer><div class="w"><img src="logo.svg" alt="Mimbar" style="justify-self:start"><p class="unduh" id="unduh">Segera hadir untuk Windows.</p><p>© 2026 JavvaDeveloper. Hak cipta dilindungi. Lirik di halaman ini contoh karangan Mimbar.</p></div></footer>
+
+<script>
+{
+/* Saat rilis, isi tautan installer di sini. Bagian "Saya excited" berubah sendiri menjadi tempat unduh. */
+const UNDUH='';
+const $=i=>document.getElementById(i);
+const L=[['A','Verse 1',['Pagi datang, kabut terangkat','Langkahku ringan di jalan-Mu','Tangan-Mu menuntun yang penat','Hatiku pulang ke rumah-Mu']],
+['C','Chorus',['Terima kasih, ya Tuhanku','Untuk hari yang Kau beri','Seluruh hidup jadi laguku','Bagi-Mu kini dan nanti']],
+['S','Verse 2',['Malam turun, bintang menyala','Janji-Mu tetap kupegang','Di lembah pun Engkau menjaga','Jiwaku tidur dengan tenang']],
+['B','Bridge',['Bila esok belum terlihat','Kasih-Mu sudah lebih dulu','Menunggu di ambang pintu']]];
+const F=[['logo','F1','Logo'],['black','F3','Hitam']];
+const BG=[['aurora','Aurora'],['bokeh','Cahaya emas'],['bintang','Bintang'],['sinar','Sinar'],['awan','Awan'],['bara','Bara api'],['laut','Bawah laut'],['asap','Asap']];
+const diam=matchMedia('(prefers-reduced-motion:reduce)').matches,brs=a=>a.map((x,k)=>`<span style="--i:${k}">${x}</span>`).join('');
+let i=0,bg=0,mode='';
+for(const id of['utama','aud'])$(id).innerHTML='<div class="v"></div><div class="tx"></div><div class="mb" hidden></div>';
+$('stg').innerHTML='<div class="pg"><div class="a"><span>Pagi yang Kau beri</span><span class="j"></span></div><div class="n"></div><div class="x"></div></div>';
+const teks=()=>{for(const id of['utama','aud']){const r=$(id),t=r.querySelector('.tx'),b=r.querySelector('.mb');t.className='tx';void t.offsetWidth;t.className='tx gerak';t.innerHTML=brs(L[i][2]);b.hidden=!mode;b.innerHTML=mode==='logo'?'<img src="putih.svg" alt="Logo Mimbar">':''}
+ $('stg').querySelector('.n').innerHTML=brs(L[i][2]);const n=L[i+1];$('stg').querySelector('.x').innerHTML=n?'<span>Berikut:</span>'+brs(n[2]):'';
+ document.querySelectorAll('#tuts button').forEach(b=>b.classList.toggle('on',b.dataset.m?b.dataset.m===mode:+b.dataset.i===i&&!mode))};
+/* video hanya berjalan saat terlihat */
+const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()));
+const latar=()=>{const b=BG[bg][0];io.disconnect();for(const id of['utama','aud'])$(id).querySelector('.v').innerHTML=`<img class="ps" alt="" src="bg/${b}.jpg">${diam?'':`<video src="bg/${b}.mp4" poster="bg/${b}.jpg" muted loop playsinline></video>`}`;document.querySelectorAll('video').forEach(v=>io.observe(v));document.querySelectorAll('#ubin button').forEach((x,k)=>x.setAttribute('aria-pressed',k===bg))};
+const ke=k=>{i=k;mode='';teks()},alih=m=>{mode=mode===m?'':m;teks()};
+$('tuts').innerHTML=L.map((x,k)=>`<button data-i="${k}"><kbd>${x[0]}</kbd>${x[1]}</button>`).join('')+F.map(x=>`<button data-m="${x[0]}"><kbd>${x[1]}</kbd>${x[2]}</button>`).join('');
+$('tuts').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.m?alih(b.dataset.m):ke(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const k=L.findIndex(x=>x[0]===e.key.toUpperCase()),m=F.find(x=>x[1]===e.key);if(m){e.preventDefault();alih(m[0])}else if(k>=0)ke(k)});
+$('ubin').innerHTML=BG.map((b,k)=>`<button data-k="${k}" aria-label="${b[1]}"><img src="bg/${b[0]}.jpg" alt=""></button>`).join('');$('ubin').onclick=e=>{const b=e.target.closest('button');if(b){bg=+b.dataset.k;latar()}};
+$('maju').onclick=()=>ke((i+1)%L.length);
+const jam=()=>{$('stg').querySelector('.j').textContent=new Date().toTimeString().slice(0,8).replace(/:/g,'.')};jam();setInterval(jam,1e3);
+if(UNDUH){const a=t=>Object.assign(document.createElement('a'),{href:UNDUH,textContent:t});$('unduh').replaceChildren(a('Unduh Mimbar untuk Windows'));const b=a('Unduh Mimbar untuk Windows');b.className='dl';$('exB').hidden=true;$('exB').after(b)}
+latar();teks();
+
+/* ---------- tombol excited ----------
+   Di situs asli hitungannya disimpan di Firestore proyek Mimbar: satu dokumen per pengunjung, dan aturan
+   Firestore menolak dokumen kedua. Di dalam Claude, situs luar diblokir, jadi memakai database halaman itu. */
+const FB={key:'AIzaSyBEZoJVBqzyZWGfMnOnEW2fpvqE_qssG8A',doc:'https://firestore.googleapis.com/v1/projects/mimbar-8a42f/databases/(default)/documents',auth:'https://identitytoolkit.googleapis.com/v1',tok:'https://securetoken.googleapis.com/v1'};
+const api=async(u,b,h={})=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(b),signal:AbortSignal.timeout(12000)}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error?.message||r.status),{code:r.status});return j};
+const ingat={get:k=>{try{return localStorage.getItem('mimbar.'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('mimbar.'+k,v)}catch{}}};
+const viaFirebase=()=>({sudah:()=>!!ingat.get('excited'),
+ async jumlah(){const r=await api(FB.doc+':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'excited'}]},aggregations:[{alias:'n',count:{}}]}});return+r[0].result.aggregateFields.n.integerValue},
+ /* tanda pengenal anonim baru dibuat saat tombol ditekan, tanpa nama atau email */
+ async tekan(){let id,rt=ingat.get('anon');if(rt)try{const j=await api(FB.tok+'/token?key='+FB.key,{grant_type:'refresh_token',refresh_token:rt});id={uid:j.user_id,t:j.id_token}}catch(e){if(!e.code)throw e}
+  if(!id){const j=await api(FB.auth+'/accounts:signUp?key='+FB.key,{returnSecureToken:true});ingat.set('anon',j.refreshToken);id={uid:j.localId,t:j.idToken}}
+  try{await api(FB.doc+'/excited?documentId='+id.uid,{fields:{}},{Authorization:'Bearer '+id.t})}catch(e){if(e.code!==409)throw e}ingat.set('excited','1')}});
+const viaClaude=async cek=>{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return null;const id=await user.id();if(!id)return null;const c=db.collection('excited');let aku=false;
+ await new Promise((ok,no)=>{const t=setTimeout(no,10000);c.limit(1000).onSnapshot(s=>{clearTimeout(t);aku=s.docs.some(d=>d.id===id);cek(s.docs.length,aku);ok()},e=>{clearTimeout(t);no(e)})});return{langsung:true,sudah:()=>aku,tekan:()=>db.doc('excited/'+id).set({ya:true})}};
+{const B=$('exB'),J=$('exJ'),T=$('exT');let n=null,dia=false;
+ const tampil=(x,s)=>{const naik=n!==null&&x>n;n=x;dia=s;J.textContent=x?x.toLocaleString('id-ID'):'0';if(naik){J.classList.remove('naik');void J.offsetWidth;J.classList.add('naik')}
+  T.textContent=UNDUH?(x?'orang excited menunggu Mimbar. Sekarang sudah bisa diunduh.':'Mimbar sudah bisa diunduh.'):x?(s?(x===1?'Kamu yang pertama excited menunggu Mimbar':'orang excited menunggu Mimbar, termasuk kamu'):'orang excited menunggu Mimbar'):'Belum ada yang menekan. Jadilah yang pertama.';B.disabled=s;B.textContent=s?'Kamu sudah excited':'Saya excited'};
+ const mati=t=>{J.textContent=n??'';T.textContent=t;B.disabled=true};
+ (async()=>{let k=null;try{k=window.claude?.use?await viaClaude(tampil):viaFirebase()}catch{}
+  if(!k)return mati('Hitungan belum bisa dibuka di sini.');
+  const muat=async()=>{try{tampil(await k.jumlah(),k.sudah())}catch{if(n===null)mati('Hitungan belum bisa dimuat. Periksa internet, lalu muat ulang halaman.')}};
+  if(!k.langsung){await muat();setInterval(()=>document.hidden||muat(),60000)}
+  B.onclick=async()=>{if(dia)return;B.disabled=true;B.textContent='Menyimpan…';try{await k.tekan();if(!k.langsung)await muat()}catch{B.disabled=false;B.textContent='Saya excited';T.textContent='Belum tersimpan. Coba tekan sekali lagi.'}}})()}
+}
+</script>
+</body></html>
