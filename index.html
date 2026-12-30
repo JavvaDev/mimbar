@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Mimbar</title>
-<meta name="claude:search" content="Situs pengenalan Mimbar, aplikasi Windows untuk menampilkan lirik lagu, ayat Alkitab, dan media ibadah ke proyektor gereja. Pengunjung mencoba langsung: tombol huruf mengganti lirik di layar, latar video bisa dipilih, dan ada tombol excited dengan jumlah penekannya. Bagian atasnya animasi logo dengan garis penunjuk mimbar dan kitab. Tampilan gelap dan sederhana. Landing page, church presentation software, sejenis EasyWorship dan ProPresenter.">
+<meta name="claude:search" content="Situs pengenalan Mimbar, aplikasi Windows untuk menampilkan lirik lagu, ayat Alkitab, dan media ibadah ke proyektor gereja. Pengunjung mencoba langsung: tombol huruf mengganti lirik di layar, latar video bisa dipilih, dan ada tombol excited dengan jumlah penekannya. Bagian atasnya animasi logo. Tampilan gelap dan sederhana. Landing page, church presentation software, sejenis EasyWorship dan ProPresenter.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mimbar menampilkan lirik, ayat, dan media ibadah ke layar gereja. Coba langsung di halaman ini.">
 <link rel="icon" href="ikon.svg">
@@ -39,18 +39,13 @@ kbd{font:700 15px/30px Figtree,sans-serif;min-width:30px;padding:0 6px;text-alig
 <nav class="nav" aria-label="Utama"><div class="w"><a href="#atas" aria-label="Mimbar, ke atas"><img src="logo.svg" alt="Mimbar"></a><div><a href="#layar">Dua layar</a><a href="#aplikasi">Aplikasi</a><a href="#tanya">Tanya jawab</a></div></div></nav>
 <style>
 .logo{padding-block:clamp(48px,7vw,92px) clamp(30px,4vw,52px)}
-#lg{--s:clamp(116px,20vw,210px);display:grid;grid-template-columns:minmax(0,1fr) var(--s) minmax(0,1fr);width:min(620px,100%);margin:0 auto;padding:0;background:none;border-radius:12px;text-align:left}#lg:hover{background:none}
-#lg .sy{position:relative;height:calc(var(--s)*.97)}#lg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ket{position:relative;display:flex;align-items:center;gap:12px;height:0}.ket span{flex:none;line-height:1.3}.ket b{display:block;color:var(--ink);font-size:clamp(17px,2vw,22px)}
-.ket::before{content:"";flex:1;height:2px;background:#8a8a8a}
-/* garis berhenti tepat di tepi bentuknya */
-.kn{top:22%;margin-left:calc(var(--s)*-.105)}.kn::before{transform-origin:0 0;animation:garis .5s cubic-bezier(.65,0,.2,1) 1.5s backwards}
-.kr{top:73%;flex-direction:row-reverse;text-align:right;margin-right:calc(var(--s)*-.085)}.kr::before{transform-origin:100% 0;animation:garis .5s cubic-bezier(.65,0,.2,1) 1.5s backwards}.ket span{animation:tulis .4s 1.9s backwards}
+#lg{--s:clamp(116px,20vw,210px);display:block;width:var(--s);margin:0 auto;padding:0;background:none;border-radius:12px}#lg:hover{background:none}
+#lg .sy{display:block;position:relative;height:calc(var(--s)*.97)}#lg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #lg .m{animation:im .75s cubic-bezier(.2,.8,.2,1) .2s backwards}#lg .l{transform-origin:47% 50%;animation:il .75s cubic-bezier(.3,1.35,.5,1) .7s backwards}#lg .r{transform-origin:53% 50%;animation:ir .75s cubic-bezier(.3,1.35,.5,1) .9s backwards}
-@keyframes garis{from{transform:scaleX(0)}}@keyframes tulis{from{opacity:0}}@keyframes im{from{transform:translateY(45%);opacity:0}}
+@keyframes im{from{transform:translateY(45%);opacity:0}}
 @keyframes il{from{transform:translate(-14%,-55%) rotate(-32deg);opacity:0}}@keyframes ir{from{transform:translate(14%,-55%) rotate(32deg);opacity:0}}
 </style>
-<section class="logo w" id="atas"><button id="lg" aria-label="Logo Mimbar: bagian atas kitab yang terbuka, bagian bawah mimbar sekaligus huruf M. Tekan untuk memutar ulang."><span class="ket kr"><span><b>Mimbar</b></span></span><span class="sy"><svg class="m" viewBox="180 196 664 644"><path fill="#FFF6E6" stroke="#FFF6E6" stroke-width="28" stroke-linejoin="round" d="M214 440 L512 580 L810 440 L758 806 L644 806 L672 624 L512 700 L352 624 L380 806 L266 806Z"/></svg><svg class="l" viewBox="180 196 664 644"><path fill="#FFB02E" stroke="#FFB02E" stroke-width="28" stroke-linejoin="round" d="M272 230 L484 329 L484 454 L272 355Z"/></svg><svg class="r" viewBox="180 196 664 644"><path fill="#FFB02E" stroke="#FFB02E" stroke-width="28" stroke-linejoin="round" d="M752 230 L540 329 L540 454 L752 355Z"/></svg></span><span class="ket kn"><span><b>Kitab</b></span></span></button></section>
+<section class="logo w" id="atas"><button id="lg" aria-label="Putar ulang animasi logo Mimbar"><span class="sy"><svg class="m" viewBox="180 196 664 644"><path fill="#FFF6E6" stroke="#FFF6E6" stroke-width="28" stroke-linejoin="round" d="M214 440 L512 580 L810 440 L758 806 L644 806 L672 624 L512 700 L352 624 L380 806 L266 806Z"/></svg><svg class="l" viewBox="180 196 664 644"><path fill="#FFB02E" stroke="#FFB02E" stroke-width="28" stroke-linejoin="round" d="M272 230 L484 329 L484 454 L272 355Z"/></svg><svg class="r" viewBox="180 196 664 644"><path fill="#FFB02E" stroke="#FFB02E" stroke-width="28" stroke-linejoin="round" d="M752 230 L540 329 L540 454 L752 355Z"/></svg></span></button></section>
 <header class="buka w"><h1>Lirik, ayat, dan media ibadah dalam satu aplikasi</h1><p>Mimbar untuk operator multimedia gereja, di Windows. Tekan salah satu tombol untuk mencobanya.</p>
 <div class="layar" id="utama" aria-live="polite"></div><div class="tuts" id="tuts"></div><div class="ubin" id="ubin" role="group" aria-label="Latar video"></div></header>
 
